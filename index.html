@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fondo rotativo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+    }
+
+    .fondo-rotativo {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background-color: #111827;
+    }
+
+    .fondo-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 1.1s ease, transform 6s ease;
+    }
+
+    .fondo-slide.activo {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fondo-slide {
+        transition: none;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="fondo-rotativo" id="fondoRotativo" aria-hidden="true"></div>
+
+  <script>
+    const imagenesFondo = [
+      './img/fondo (1).jpg',
+      './img/fondo (2).jpg',
+      './img/fondo (3).jpg',
+      './img/fondo (4).jpg',
+      './img/fondo (5).jpg'
+    ];
+
+    const contenedor = document.getElementById('fondoRotativo');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const intervaloMs = 5000;
+
+    const slides = imagenesFondo.map((ruta, indice) => {
+      const slide = document.createElement('div');
+      slide.className = 'fondo-slide' + (indice === 0 ? ' activo' : '');
+      slide.style.backgroundImage = `url("${ruta}")`;
+      contenedor.appendChild(slide);
+      return slide;
+    });
+
+    let indiceActual = 0;
+
+    if (slides.length > 1 && !prefersReducedMotion) {
+      setInterval(() => {
+        slides[indiceActual].classList.remove('activo');
+        indiceActual = (indiceActual + 1) % slides.length;
+        slides[indiceActual].classList.add('activo');
+      }, intervaloMs);
+    }
+  </script>
+</body>
+</html>
