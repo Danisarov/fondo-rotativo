@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fondo rotativo</title>
+  <title>Fondo Rotativo</title>
   <style>
     * {
       box-sizing: border-box;
@@ -11,38 +11,41 @@
       padding: 0;
     }
 
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      min-height: 100vh;
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #111827;
     }
 
     .fondo-rotativo {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      width: 100%;
+      height: 100%;
       overflow: hidden;
-      background-color: #111827;
+      z-index: 0;
     }
 
     .fondo-slide {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
       background-size: cover;
       background-position: center;
+      background-repeat: no-repeat;
       opacity: 0;
-      transform: scale(1.03);
-      transition: opacity 1.1s ease, transform 6s ease;
+      transition: opacity 1s ease;
     }
 
     .fondo-slide.activo {
       opacity: 1;
-      transform: scale(1);
     }
 
     @media (prefers-reduced-motion: reduce) {
       .fondo-slide {
         transition: none;
-        transform: none;
       }
     }
   </style>
@@ -60,7 +63,6 @@
     ];
 
     const contenedor = document.getElementById('fondoRotativo');
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const intervaloMs = 5000;
 
     const slides = imagenesFondo.map((ruta, indice) => {
@@ -71,13 +73,12 @@
       return slide;
     });
 
-    let indiceActual = 0;
-
-    if (slides.length > 1 && !prefersReducedMotion) {
+    if (slides.length > 1) {
+      let actual = 0;
       setInterval(() => {
-        slides[indiceActual].classList.remove('activo');
-        indiceActual = (indiceActual + 1) % slides.length;
-        slides[indiceActual].classList.add('activo');
+        slides[actual].classList.remove('activo');
+        actual = (actual + 1) % slides.length;
+        slides[actual].classList.add('activo');
       }, intervaloMs);
     }
   </script>
